@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import date
-from typing import Optional
+from typing import Any, Optional
 
 from pydantic import BaseModel, Field
 
@@ -65,6 +65,7 @@ class ItineraryCreate(BaseModel):
     budget: float = 0.0
     travel_style: Optional[str] = 'comfortable'
     notes: Optional[str] = None
+    generated_itinerary: Optional[dict[str, Any]] = None
 
 
 class ItineraryUpdate(BaseModel):

@@ -77,6 +77,7 @@ class TravelItinerary(Base):
     budget = Column(Float, default=0.0)
     travel_style = Column(String, nullable=True)
     status = Column(String, default="draft")
+    generated_itinerary = Column(Text, nullable=True)
 
     user = relationship("User", back_populates="itineraries")
     days = relationship("ItineraryDay", back_populates="itinerary", cascade="all, delete-orphan")

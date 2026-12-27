@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import PhotoBanner from '../components/PhotoBanner';
 import { destinations, getDestinationSlug } from '../data/destinations';
+import { apiRequest } from '../utils/api';
 import { readTripDraft, writeTripDraft } from '../utils/tripDraft';
 
 const formatDate = (date) => {
@@ -87,19 +88,6 @@ export default function PlanTripPage() {
     setInterestDraft('');
   };
 
-  const parseJsonResponse = async (response) => {
-    const text = await response.text();
-    if (!text) {
-      return {};
-    }
-
-    try {
-      return JSON.parse(text);
-    } catch (error) {
-      throw new Error(text || 'The server returned an invalid response.');
-    }
-  };
-
   const handleSubmit = async (event) => {
     event.preventDefault();
     setLoading(true);
@@ -114,7 +102,7 @@ export default function PlanTripPage() {
 
     try {
       const token = localStorage.getItem('travel-planner-token');
-      const response = await fetch('/api/plan-trip', {
+      const data = await apiRequest('/api/plan-trip', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -128,10 +116,6 @@ export default function PlanTripPage() {
         }),
       });
 
-      const data = await parseJsonResponse(response);
-      if (!response.ok) {
-        throw new Error(data.detail || data.message || 'Trip planning failed');
-      }
       try {
         sessionStorage.setItem('travel-planner-last-plan', JSON.stringify(data));
       } catch (error) {
@@ -153,7 +137,7 @@ export default function PlanTripPage() {
     }
 
     try {
-      const response = await fetch('/api/itineraries', {
+      const data = await apiRequest('/api/itineraries', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -165,10 +149,9 @@ export default function PlanTripPage() {
           end_date: form.end_date,
           budget: Number(form.budget),
           travel_style: form.travel_style,
+          generated_itinerary: result,
         }),
       });
-      const data = await parseJsonResponse(response);
-      if (!response.ok) throw new Error(data.detail || data.message || 'Unable to save itinerary');
       setResult((current) => ({ ...current, savedItinerary: data }));
     } catch (error) {
       setResult((current) => ({ ...current, saveError: error.message }));

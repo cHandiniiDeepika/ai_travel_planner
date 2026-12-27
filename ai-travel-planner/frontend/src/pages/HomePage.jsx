@@ -119,34 +119,35 @@ export default function HomePage() {
           {popularDestinations.map((place) => {
             const destination = findDestination(place.name);
             return (
-              <Link
+              <div
                 key={place.name}
-                to={`/explore/${getDestinationSlug(place.name)}`}
                 className="image-card group relative min-h-72 overflow-hidden rounded-[1.65rem] bg-emerald-950"
               >
-                <img
-                  src={getDestinationImageUrl(destination.image)}
-                  alt={`${place.name} scenery`}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#092b31]/90 via-[#092b31]/15 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-amber-200">{place.type}</span>
-                  <div className="mt-2 flex items-end justify-between gap-3">
-                    <div>
-                      <h3 className="display-heading text-3xl font-bold">{place.name}</h3>
-                      <p className="mt-1 line-clamp-1 text-sm text-white/75">{destination.description}</p>
+                <Link to={`/explore/${getDestinationSlug(place.name)}`} className="absolute inset-0">
+                  <img
+                    src={getDestinationImageUrl(destination.image)}
+                    alt={`${place.name} scenery`}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#092b31]/90 via-[#092b31]/15 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                    <span className="text-xs font-bold uppercase tracking-[0.18em] text-amber-200">{place.type}</span>
+                    <div className="mt-2 flex items-end justify-between gap-3">
+                      <div>
+                        <h3 className="display-heading text-3xl font-bold">{place.name}</h3>
+                        <p className="mt-1 line-clamp-1 text-sm text-white/75">{destination.description}</p>
+                      </div>
+                      <span className="rounded-full border border-white/60 p-3 transition group-hover:border-amber-200 group-hover:bg-amber-200 group-hover:text-emerald-950">
+                        <ArrowRight size={17} />
+                      </span>
                     </div>
-                    <span className="rounded-full border border-white/60 p-3 transition group-hover:border-amber-200 group-hover:bg-amber-200 group-hover:text-emerald-950">
-                      <ArrowRight size={17} />
-                    </span>
                   </div>
-                </div>
+                </Link>
                 {destination.image && typeof destination.image === 'object' && (
                   <PhotoAttribution attribution={destination.image} overlay />
                 )}
-              </Link>
+              </div>
             );
           })}
         </div>
@@ -195,18 +196,20 @@ export default function HomePage() {
             const destination = findDestination(item.planningDestination);
             return (
               <article key={item.slug} className="overflow-hidden rounded-[1.65rem] border border-stone-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
-                <Link to={`/itineraries/featured/${item.slug}`} className="group relative block h-52 overflow-hidden bg-stone-200">
-                  <img
-                    src={getDestinationImageUrl(destination.image)}
-                    alt={`${item.title} destination`}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-indigo">{item.duration}</span>
+                <div className="relative h-52 overflow-hidden bg-stone-200">
+                  <Link to={`/itineraries/featured/${item.slug}`} className="group relative block h-full">
+                    <img
+                      src={getDestinationImageUrl(destination.image)}
+                      alt={`${item.title} destination`}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-indigo">{item.duration}</span>
+                  </Link>
                   {destination.image && typeof destination.image === 'object' && (
                     <PhotoAttribution attribution={destination.image} overlay />
                   )}
-                </Link>
+                </div>
                 <div className="p-5">
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="display-heading text-2xl font-bold text-indigo">{item.title}</h3>

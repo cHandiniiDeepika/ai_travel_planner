@@ -2,6 +2,7 @@ import { useState } from 'react';
 import PhotoBanner from '../components/PhotoBanner';
 import PhotoAttribution from '../components/PhotoAttribution';
 import { destinations, getDestinationImageUrl } from '../data/destinations';
+import { apiRequest } from '../utils/api';
 
 const starterMessages = [
   { text: 'Plan a 3-day trip to Tirupati within ₹10,000.', destination: 'Tirupati' },
@@ -23,15 +24,11 @@ export default function AssistantPage() {
     setInput('');
 
     try {
-      const response = await fetch('/api/assistant/chat', {
+      const data = await apiRequest('/api/assistant/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message }),
       });
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.detail || data.message || 'The assistant could not answer that request.');
-      }
       setMessages((current) => [...current, { from: 'bot', text: data.answer || 'I could not generate an answer for that request.' }]);
     } catch (error) {
       const message = error.message || 'The assistant is temporarily unavailable.';
@@ -58,16 +55,20 @@ export default function AssistantPage() {
           {starterMessages.map((message) => {
             const destination = destinations.find((place) => place.name === message.destination);
             return (
-            <button
-              key={message.text}
-              onClick={() => setInput(message.text)}
-              className="group relative block h-36 w-full overflow-hidden rounded-2xl text-left"
-            >
-              <img src={getDestinationImageUrl(destination.image)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-              <span className="absolute inset-0 bg-gradient-to-r from-[#092b31]/90 to-[#092b31]/25" />
-              <span className="absolute inset-x-4 bottom-4 text-sm font-semibold leading-6 text-white">{message.text}</span>
-              {destination.image && typeof destination.image === 'object' && <PhotoAttribution attribution={destination.image} overlay className="assistant-starter-credit" />}
-            </button>
+              <div key={message.text} className="group relative h-36 overflow-hidden rounded-2xl">
+                <button
+                  type="button"
+                  onClick={() => setInput(message.text)}
+                  className="absolute inset-0 block h-full w-full text-left"
+                >
+                  <img src={getDestinationImageUrl(destination.image)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <span className="absolute inset-0 bg-gradient-to-r from-[#092b31]/90 to-[#092b31]/25" />
+                  <span className="absolute inset-x-4 bottom-4 text-sm font-semibold leading-6 text-white">{message.text}</span>
+                </button>
+                {destination.image && typeof destination.image === 'object' && (
+                  <PhotoAttribution attribution={destination.image} overlay className="assistant-starter-credit z-10" />
+                )}
+              </div>
           );})}
         </div>
       </div>

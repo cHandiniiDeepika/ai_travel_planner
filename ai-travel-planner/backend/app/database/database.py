@@ -140,6 +140,17 @@ def create_db_and_tables() -> None:
     from app.models.models import Base as ModelBase
 
     ModelBase.metadata.create_all(bind=engine)
+    itinerary_columns = {
+        column["name"]
+        for column in inspect(engine).get_columns("travel_itineraries")
+    }
+    if "generated_itinerary" not in itinerary_columns:
+        with engine.begin() as connection:
+            connection.execute(text(
+                "ALTER TABLE travel_itineraries "
+                "ADD COLUMN generated_itinerary TEXT"
+            ))
+
     preference_columns = {
         column["name"]
         for column in inspect(engine).get_columns("saved_trip_preferences")

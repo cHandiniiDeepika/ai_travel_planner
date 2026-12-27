@@ -99,19 +99,26 @@ def test_register_and_login_and_itinerary_crud():
     token = login_response.json()['token']
     headers = {'Authorization': f'Bearer {token}'}
 
+    generated_itinerary = {
+        'destination': 'Goa',
+        'days': [{'day': 1, 'morning': 'Visit Old Goa'}],
+    }
     create_response = client.post('/api/itineraries', json={
         'destination': 'Goa',
         'start_date': '2026-12-10',
         'end_date': '2026-12-13',
         'budget': 18000,
         'travel_style': 'comfortable',
+        'generated_itinerary': generated_itinerary,
     }, headers=headers)
     assert create_response.status_code == 200
     itinerary_id = create_response.json()['id']
+    assert create_response.json()['generated_itinerary'] == generated_itinerary
 
     list_response = client.get('/api/itineraries', headers=headers)
     assert list_response.status_code == 200
-    assert any(item['id'] == itinerary_id for item in list_response.json())
+    saved_itinerary = next(item for item in list_response.json() if item['id'] == itinerary_id)
+    assert saved_itinerary['generated_itinerary'] == generated_itinerary
 
     update_response = client.put(f'/api/itineraries/{itinerary_id}', json={'budget': 20000}, headers=headers)
     assert update_response.status_code == 200

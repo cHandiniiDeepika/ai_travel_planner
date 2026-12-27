@@ -20,20 +20,22 @@ export default function ItinerariesPage() {
           const destination = destinations.find((place) => place.name === item.planningDestination);
           return (
             <article key={item.slug} className="card group overflow-hidden p-0 transition hover:-translate-y-1 hover:shadow-lg">
-              <Link to={`/itineraries/featured/${item.slug}`} className="relative block h-56 overflow-hidden bg-stone-200">
-                <img
-                  src={getDestinationImageUrl(destination.image)}
-                  alt={`${item.planningDestination} trip`}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                />
-                <span className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-indigo">
-                  <CalendarDays size={14} /> {item.duration}
-                </span>
+              <div className="relative h-56 overflow-hidden bg-stone-200">
+                <Link to={`/itineraries/featured/${item.slug}`} className="relative block h-full">
+                  <img
+                    src={getDestinationImageUrl(destination.image)}
+                    alt={`${item.planningDestination} trip`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-indigo">
+                    <CalendarDays size={14} /> {item.duration}
+                  </span>
+                </Link>
                 {destination.image && typeof destination.image === 'object' && (
                   <PhotoAttribution attribution={destination.image} overlay />
                 )}
-              </Link>
+              </div>
               <div className="p-5">
                 <div className="flex items-start justify-between gap-3">
                   <h2 className="display-heading text-2xl font-bold text-indigo">{item.title}</h2>

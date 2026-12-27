@@ -55,6 +55,8 @@ Set the Vercel project's **Root Directory** to `ai-travel-planner/backend` (rela
 
 Set `SECRET_KEY` in the Vercel environment variables. For persistent user accounts and trip data, also set `DATABASE_URL` to a managed PostgreSQL connection string. The backend supports `postgres://` and `postgresql://` URLs. If no database URL is configured, Vercel uses a temporary SQLite database under `/tmp`; that allows the function to start, but its data is not persistent across function instances or redeployments.
 
+For a separately deployed Vercel frontend, set `VITE_API_BASE_URL` to the backend deployment's origin (for example, `https://your-backend.vercel.app`, without `/api`). Vite embeds this value at build time, so redeploy the frontend after setting or changing it.
+
 ## Features included in this version
 
 - Explore attractions across all 28 Indian states, with image credits

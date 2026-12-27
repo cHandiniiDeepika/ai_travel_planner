@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import PhotoAttribution from '../components/PhotoAttribution';
 import { destinations, getDestinationImageUrl } from '../data/destinations';
 import { notifyAuthChanged } from '../utils/auth';
+import { apiRequest } from '../utils/api';
 
 export default function AuthPage() {
   const navigate = useNavigate();
@@ -21,20 +22,18 @@ export default function AuthPage() {
     const endpoint = mode === 'login' ? '/api/auth/login' : '/api/auth/register';
 
     try {
-      const response = await fetch(endpoint, {
+      const data = await apiRequest(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.detail || 'Authentication failed');
 
       localStorage.setItem('travel-planner-token', data.token);
       localStorage.setItem('travel-planner-user', JSON.stringify(data.user));
       notifyAuthChanged();
       navigate(mode === 'login' ? '/' : '/explore', { replace: true });
     } catch (error) {
-      setMessage(error.message);
+      setMessage(error.message || 'Authentication failed.');
     }
   };
 

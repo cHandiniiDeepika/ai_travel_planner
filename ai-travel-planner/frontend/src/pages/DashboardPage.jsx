@@ -1,14 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AUTH_CHANGED_EVENT, readStoredAccount, signOut } from '../utils/auth';
-
-async function readJson(response) {
-  const data = await response.json();
-  if (!response.ok) {
-    throw new Error(data.detail || data.message || 'Request failed.');
-  }
-  return data;
-}
+import { apiRequest } from '../utils/api';
 
 export default function DashboardPage() {
   const navigate = useNavigate();
@@ -31,8 +24,7 @@ export default function DashboardPage() {
 
     const loadMetrics = async () => {
       try {
-        const response = await fetch('/api/analytics');
-        const data = await readJson(response);
+        const data = await apiRequest('/api/analytics');
         if (active) setMetrics(data);
       } catch (error) {
         if (active) setMetricsError(error.message || 'Unable to load dashboard analytics.');
@@ -48,10 +40,9 @@ export default function DashboardPage() {
       }
 
       try {
-        const response = await fetch('/api/admin/users', {
+        const data = await apiRequest('/api/admin/users', {
           headers: { Authorization: `Bearer ${token}` },
         });
-        const data = await readJson(response);
         if (active) setUsers(data);
       } catch (error) {
         if (active) setUsersError(error.message || 'Unable to load user accounts.');

@@ -39,6 +39,11 @@ def itinerary_response(item: TravelItinerary) -> dict:
         "travel_style": item.travel_style,
         "status": item.status,
         "user_id": item.user_id,
+        "generated_itinerary": (
+            json.loads(item.generated_itinerary)
+            if item.generated_itinerary
+            else None
+        ),
     }
 
 
@@ -142,6 +147,11 @@ def create_itinerary(payload: ItineraryCreate, current_user: User = Depends(get_
         budget=payload.budget,
         travel_style=payload.travel_style,
         status="draft",
+        generated_itinerary=(
+            json.dumps(payload.generated_itinerary)
+            if payload.generated_itinerary
+            else None
+        ),
     )
     db.add(itinerary)
     db.commit()

@@ -45,30 +45,32 @@ export default function ExplorePage() {
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {destinations.map((destination) => (
           <article key={destination.name} className="image-card group flex flex-col overflow-hidden rounded-[1.6rem] border border-stone-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-soft">
-            <Link to={`/explore/${getDestinationSlug(destination.name)}`} className="relative block h-56 overflow-hidden bg-stone-200">
-              <img
-                src={getDestinationImageUrl(destination.image)}
-                alt={`${destination.name} scenery`}
-                loading="lazy"
-                className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#092b31]/75 via-transparent to-transparent" />
-              <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-indigo">{destination.category}</span>
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-white">
-                <div>
-                  <h2 className="display-heading text-3xl font-bold">{destination.name}</h2>
-                  <span className="mt-1 inline-flex items-center gap-1 text-sm text-white/85">
-                    <MapPin size={14} /> {destination.state}
+            <div className="relative h-56 overflow-hidden bg-stone-200">
+              <Link to={`/explore/${getDestinationSlug(destination.name)}`} className="relative block h-full">
+                <img
+                  src={getDestinationImageUrl(destination.image)}
+                  alt={`${destination.name} scenery`}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#092b31]/75 via-transparent to-transparent" />
+                <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-indigo">{destination.category}</span>
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-white">
+                  <div>
+                    <h2 className="display-heading text-3xl font-bold">{destination.name}</h2>
+                    <span className="mt-1 inline-flex items-center gap-1 text-sm text-white/85">
+                      <MapPin size={14} /> {destination.state}
+                    </span>
+                  </div>
+                  <span className="rounded-full border border-white/60 p-3 transition group-hover:border-amber-200 group-hover:bg-amber-200 group-hover:text-emerald-950">
+                    <ArrowRight size={17} />
                   </span>
                 </div>
-                <span className="rounded-full border border-white/60 p-3 transition group-hover:border-amber-200 group-hover:bg-amber-200 group-hover:text-emerald-950">
-                  <ArrowRight size={17} />
-                </span>
-              </div>
+              </Link>
               {destination.image && typeof destination.image === 'object' && (
                 <PhotoAttribution attribution={destination.image} overlay />
               )}
-            </Link>
+            </div>
             <div className="flex flex-1 flex-col p-5">
               <p className="flex-1 text-sm leading-6 text-slate-600">{destination.description}</p>
               <div className="mt-4 flex items-center justify-between gap-3 border-t border-stone-100 pt-4">
