@@ -49,6 +49,12 @@ python scripts/seed_database.py
 Create a copy of `.env.example` and set values for your environment.
 Set `ADMIN_EMAILS` to a comma-separated list of registered account email addresses to grant access to the admin dashboard's user list. Keep the local `.env` file private.
 
+### Deploying the backend to Vercel
+
+Set the Vercel project's **Root Directory** to `ai-travel-planner/backend` (relative to this Git repository's root). Vercel detects the FastAPI application in `app/main.py` and installs the packages listed in `requirements.txt`.
+
+Set `SECRET_KEY` in the Vercel environment variables. For persistent user accounts and trip data, also set `DATABASE_URL` to a managed PostgreSQL connection string. The backend supports `postgres://` and `postgresql://` URLs. If no database URL is configured, Vercel uses a temporary SQLite database under `/tmp`; that allows the function to start, but its data is not persistent across function instances or redeployments.
+
 ## Features included in this version
 
 - Explore attractions across all 28 Indian states, with image credits

@@ -1,17 +1,57 @@
 from __future__ import annotations
 
+import os
+import tempfile
 from pathlib import Path
 
+from dotenv import load_dotenv
 from sqlalchemy import create_engine, inspect, text
+from sqlalchemy.engine import URL
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 DB_PATH = BASE_DIR / "travel.db"
-SQLALCHEMY_DATABASE_URL = f"sqlite:///{DB_PATH}"
+load_dotenv(BASE_DIR.parent / ".env")
+
+
+def _resolve_database_url(
+    database_url: str | None,
+    *,
+    is_vercel: bool,
+    db_path: Path,
+    temp_dir: Path,
+) -> str:
+    if is_vercel and (not database_url or database_url.startswith("sqlite:")):
+        return URL.create(
+            "sqlite",
+            database=str(temp_dir / "travel-planner.db"),
+        ).render_as_string(hide_password=False)
+
+    if database_url:
+        if database_url.startswith("postgres://"):
+            return database_url.replace("postgres://", "postgresql+psycopg://", 1)
+        if database_url.startswith("postgresql://"):
+            return database_url.replace("postgresql://", "postgresql+psycopg://", 1)
+        return database_url
+
+    return URL.create("sqlite", database=str(db_path)).render_as_string(hide_password=False)
+
+
+SQLALCHEMY_DATABASE_URL = _resolve_database_url(
+    os.getenv("DATABASE_URL"),
+    is_vercel=bool(os.getenv("VERCEL")),
+    db_path=DB_PATH,
+    temp_dir=Path(tempfile.gettempdir()),
+)
+connect_args = (
+    {"check_same_thread": False}
+    if SQLALCHEMY_DATABASE_URL.startswith("sqlite:")
+    else {}
+)
 
 engine = create_engine(
     SQLALCHEMY_DATABASE_URL,
-    connect_args={"check_same_thread": False},
+    connect_args=connect_args,
     future=True,
 )
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
