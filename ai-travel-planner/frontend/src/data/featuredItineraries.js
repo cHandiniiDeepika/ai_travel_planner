@@ -1,0 +1,116 @@
+export const featuredItineraries = [
+  {
+    slug: 'south-india-spiritual-circuit',
+    title: 'South India Spiritual Circuit',
+    summary: 'Tirupati, Srisailam, and temple towns in five days.',
+    price: '₹12,500',
+    duration: '5 days',
+    planningDestination: 'Tirupati',
+    days: [
+      {
+        title: 'Arrive in Tirupati',
+        location: 'Tirupati',
+        stops: ['Check in and rest', 'Visit Govindaraja Swamy Temple', 'Try a local Andhra dinner'],
+        note: 'Keep the evening relaxed after your journey.',
+      },
+      {
+        title: 'Tirumala temple day',
+        location: 'Tirumala',
+        stops: ['Travel to Tirumala', 'Visit Sri Venkateswara Temple', 'See the nearby Silathoranam rock formation'],
+        note: 'Temple entry arrangements and timings can change; check official guidance before travel.',
+      },
+      {
+        title: 'Tirupati to Srisailam',
+        location: 'Srisailam',
+        stops: ['Travel to Srisailam', 'Check in near the temple area', 'Visit Mallikarjuna Jyotirlinga Temple'],
+        note: 'Allow extra time for the road journey and local traffic.',
+      },
+      {
+        title: 'Srisailam and surrounding sights',
+        location: 'Srisailam',
+        stops: ['Return to the temple complex', 'Visit Srisailam Dam viewpoint', 'Explore local shops and food'],
+        note: 'Confirm access and operating conditions for viewpoints locally.',
+      },
+      {
+        title: 'Depart',
+        location: 'Srisailam',
+        stops: ['Breakfast and checkout', 'Begin your return journey'],
+        note: 'Plan onward transport in advance, as travel options can be limited.',
+      },
+    ],
+  },
+  {
+    slug: 'kerala-backwater-escape',
+    title: 'Kerala Backwater Escape',
+    summary: 'Munnar, Alleppey, and Kochi with scenic stays and local food.',
+    price: '₹18,200',
+    duration: '5 days',
+    planningDestination: 'Kerala',
+    days: [
+      {
+        title: 'Arrive in Kochi',
+        location: 'Kochi',
+        stops: ['Check in', 'Explore Fort Kochi', 'See the Chinese fishing nets'],
+        note: 'Try a local seafood or vegetarian meal in the evening.',
+      },
+      {
+        title: 'Kochi to Munnar',
+        location: 'Munnar',
+        stops: ['Drive to Munnar', 'Stop at viewpoints along the route', 'Relax at your stay'],
+        note: 'The hill drive takes several hours; keep the day flexible.',
+      },
+      {
+        title: 'Explore Munnar',
+        location: 'Munnar',
+        stops: ['Visit a tea garden or museum', 'Enjoy mountain viewpoints', 'Sample local tea and snacks'],
+        note: 'Check attraction opening times before setting out.',
+      },
+      {
+        title: 'Munnar to Alleppey',
+        location: 'Alleppey',
+        stops: ['Travel to Alleppey', 'Check in near the backwaters', 'Take an evening canal or lakeside walk'],
+        note: 'Book any boat activity directly with a verified operator.',
+      },
+      {
+        title: 'Backwaters and departure',
+        location: 'Alleppey',
+        stops: ['Enjoy a morning backwater experience', 'Check out', 'Continue to your onward connection'],
+        note: 'Leave enough time to reach your station or airport.',
+      },
+    ],
+  },
+  {
+    slug: 'golden-triangle-heritage-tour',
+    title: 'Golden Triangle Heritage Tour',
+    summary: 'Delhi, Jaipur, and Agra in four days.',
+    price: '₹16,800',
+    duration: '4 days',
+    planningDestination: 'Jaipur',
+    days: [
+      {
+        title: 'Discover Delhi',
+        location: 'Delhi',
+        stops: ['Visit Humayun’s Tomb', 'Explore India Gate area', 'Try a local Delhi meal'],
+        note: 'Allow time for city traffic between attractions.',
+      },
+      {
+        title: 'Delhi to Agra',
+        location: 'Agra',
+        stops: ['Travel to Agra', 'Visit the Agra Fort area', 'Explore local markets'],
+        note: 'Check monument entry and visitor rules before your visit.',
+      },
+      {
+        title: 'Agra to Jaipur',
+        location: 'Jaipur',
+        stops: ['Visit the Taj Mahal early', 'Travel onward to Jaipur', 'Check in and rest'],
+        note: 'The Taj Mahal is closed on Fridays; confirm current opening details.',
+      },
+      {
+        title: 'Explore Jaipur',
+        location: 'Jaipur',
+        stops: ['Visit Amber Fort', 'See Hawa Mahal', 'Explore the old city and local crafts'],
+        note: 'Plan transport between the fort and central Jaipur.',
+      },
+    ],
+  },
+];
